@@ -188,7 +188,7 @@ rsync -a <box>:conda/results <box>:conda/logs conda/    # results/matrix.md is t
 
 ### Raw predictions
 
-Per-question probabilities for every Jigsaw and CONDA eval (1.3 GB). Paths inside mirror this repo (`runs/`, `conda/`):
+Per-question probabilities for every Jigsaw and CONDA eval (2.0 GB). Paths inside mirror this repo (`runs/`, `conda/`):
 
 ```bash
 hf download CS230-lol/kev-jigsaw-toxicity-eval --repo-type dataset --local-dir hf-eval
