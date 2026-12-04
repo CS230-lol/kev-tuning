@@ -21,7 +21,8 @@ from conda_eval import INTENTS, SLOTS, evaluate
 
 km.runs = km.hf_cache = types.SimpleNamespace(reload=lambda: None, commit=lambda: None)
 DATA, RESULTS = Path("data"), Path("results")
-MODELS = ["CS230-lol/kev-0.8b-jigsaw-toxicity", "CS230-lol/kev-4b-jigsaw-toxicity", "jaredpalmer/kev-0.8b", "jaredpalmer/kev-4b"]
+MODELS = ["CS230-lol/kev-0.8b-jigsaw-toxicity", "CS230-lol/kev-4b-jigsaw-toxicity", "jaredpalmer/kev-0.8b", "jaredpalmer/kev-4b",
+          "CS230-lol/Llama-Kev-8B-r4-jigsaw-toxicity", "CS230-lol/Llama-Kev-8B-r4"]
 INTENT_CODE = {"explicit": "E", "implicit": "I", "action": "A", "other": "O"}
 SLOT_CODE = {"toxic": "T", "character": "C", "dota": "D", "slang": "S", "pronoun": "P", "other": "O"}
 EXPLICIT = ["obscene", "insult", "identity_attack", "threat", "sexual_explicit"]
@@ -124,7 +125,7 @@ def check():
     from kev.checkpoint import Checkpoint
     from kev.data import load_records, materialize
     from kev.model import fits, load_tokenizer
-    for base in ("jaredpalmer/kev-0.8b", "jaredpalmer/kev-4b"):
+    for base in ("jaredpalmer/kev-0.8b", "jaredpalmer/kev-4b", "CS230-lol/Llama-Kev-8B-r4"):
         meta = Checkpoint(base).meta
         tok = load_tokenizer(meta.base, revision=meta.base_revision)
         for mode in ("ctx", "noctx"):

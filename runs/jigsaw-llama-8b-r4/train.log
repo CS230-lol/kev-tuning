@@ -1,0 +1,88 @@
+
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/291 [00:00<01:51,  2.60it/s]
+Loading weights:  11%|█         | 31/291 [00:00<00:03, 81.87it/s]
+Loading weights:  17%|█▋        | 49/291 [00:00<00:02, 97.61it/s]
+Loading weights:  22%|██▏       | 64/291 [00:00<00:02, 106.35it/s]
+Loading weights:  27%|██▋       | 79/291 [00:00<00:01, 117.44it/s]
+Loading weights:  32%|███▏      | 94/291 [00:00<00:01, 123.52it/s]
+Loading weights:  38%|███▊      | 112/291 [00:01<00:01, 126.18it/s]
+Loading weights:  45%|████▍     | 130/291 [00:01<00:01, 125.46it/s]
+Loading weights:  51%|█████     | 148/291 [00:01<00:01, 136.27it/s]
+Loading weights:  56%|█████▌    | 163/291 [00:01<00:00, 136.47it/s]
+Loading weights:  61%|██████    | 178/291 [00:01<00:00, 126.60it/s]
+Loading weights:  66%|██████▋   | 193/291 [00:01<00:00, 126.11it/s]
+Loading weights:  73%|███████▎  | 211/291 [00:01<00:00, 131.88it/s]
+Loading weights:  79%|███████▊  | 229/291 [00:01<00:00, 128.07it/s]
+Loading weights:  85%|████████▍ | 247/291 [00:02<00:00, 130.94it/s]
+Loading weights:  91%|█████████ | 265/291 [00:02<00:00, 128.35it/s]
+Loading weights:  97%|█████████▋| 283/291 [00:02<00:00, 134.53it/s]
+Loading weights: 100%|██████████| 291/291 [00:02<00:00, 121.31it/s]
+/home/ec2-user/kev-env/lib64/python3.13/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]
+Fetching 17 files: 100%|██████████| 17/17 [00:00<00:00, 2188.15it/s]
+delta: warm start from /home/ec2-user/.cache/huggingface/hub/models--CS230-lol--Llama-Kev-8B-r4/snapshots/524f8d3a42fb70bdb2ed6c789c792d9db914bc09: 449 lora tensors and the pointer head loaded
+device=cuda world=1 trainable params=44.1M
+fetched v7/decision-v7/train.jsonl from jaredpalmer/kev-suites@cc4bac803e
+replay: 2000 of 12576 suite training records mixed with 2547 from /home/ec2-user/ec2/runs/jigsaw-llama-8b-r4/data/train.jsonl
+dropped 1 of 4547 records that exceed the training context (384 state / 1024 branch / 2048 packed tokens)
+4546 training requests (holdout=[]), questions by type {'noul': 3362, 'score': 15837, 'choice': 1072}
+ep0 step 10/569 loss 0.530 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 20/569 loss 0.486 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 30/569 loss 0.501 kl 0.000 anchor 0.000 0.242s/rec
+ep0 step 40/569 loss 0.452 kl 0.000 anchor 0.000 0.239s/rec
+ep0 step 50/569 loss 0.424 kl 0.000 anchor 0.000 0.235s/rec
+ep0 step 60/569 loss 0.362 kl 0.000 anchor 0.000 0.232s/rec
+ep0 step 70/569 loss 0.513 kl 0.000 anchor 0.000 0.232s/rec
+ep0 step 80/569 loss 0.586 kl 0.000 anchor 0.000 0.234s/rec
+ep0 step 90/569 loss 0.456 kl 0.000 anchor 0.000 0.232s/rec
+ep0 step 100/569 loss 0.313 kl 0.000 anchor 0.000 0.232s/rec
+ep0 step 110/569 loss 0.421 kl 0.000 anchor 0.000 0.232s/rec
+ep0 step 120/569 loss 0.405 kl 0.000 anchor 0.000 0.231s/rec
+ep0 step 130/569 loss 0.620 kl 0.000 anchor 0.000 0.231s/rec
+ep0 step 140/569 loss 0.495 kl 0.000 anchor 0.000 0.230s/rec
+ep0 step 150/569 loss 0.398 kl 0.000 anchor 0.000 0.232s/rec
+ep0 step 160/569 loss 0.311 kl 0.000 anchor 0.000 0.231s/rec
+ep0 step 170/569 loss 0.528 kl 0.000 anchor 0.000 0.231s/rec
+ep0 step 180/569 loss 0.341 kl 0.000 anchor 0.000 0.230s/rec
+ep0 step 190/569 loss 0.395 kl 0.000 anchor 0.000 0.229s/rec
+ep0 step 200/569 loss 0.545 kl 0.000 anchor 0.000 0.229s/rec
+ep0 step 210/569 loss 0.407 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 220/569 loss 0.536 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 230/569 loss 0.408 kl 0.000 anchor 0.000 0.229s/rec
+ep0 step 240/569 loss 0.364 kl 0.000 anchor 0.000 0.229s/rec
+ep0 step 250/569 loss 0.305 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 260/569 loss 0.383 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 270/569 loss 0.454 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 280/569 loss 0.406 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 290/569 loss 0.433 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 300/569 loss 0.347 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 310/569 loss 0.644 kl 0.000 anchor 0.000 0.228s/rec
+ep0 step 320/569 loss 0.302 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 330/569 loss 0.252 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 340/569 loss 0.389 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 350/569 loss 0.452 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 360/569 loss 0.284 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 370/569 loss 0.284 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 380/569 loss 0.440 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 390/569 loss 0.360 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 400/569 loss 0.345 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 410/569 loss 0.228 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 420/569 loss 0.271 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 430/569 loss 0.313 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 440/569 loss 0.511 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 450/569 loss 0.436 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 460/569 loss 0.265 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 470/569 loss 0.410 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 480/569 loss 0.346 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 490/569 loss 0.406 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 500/569 loss 0.317 kl 0.000 anchor 0.000 0.227s/rec
+ep0 step 510/569 loss 0.522 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 520/569 loss 0.422 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 530/569 loss 0.230 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 540/569 loss 0.423 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 550/569 loss 0.201 kl 0.000 anchor 0.000 0.226s/rec
+ep0 step 560/569 loss 0.376 kl 0.000 anchor 0.000 0.226s/rec
+saved /home/ec2-user/ec2/runs/jigsaw-llama-8b-r4/checkpoint

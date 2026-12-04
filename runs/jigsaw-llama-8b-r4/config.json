@@ -1,0 +1,54 @@
+{
+  "name": "jigsaw-llama-8b-r4",
+  "init_from": "CS230-lol/Llama-Kev-8B-r4",
+  "base": "meta-llama/Llama-3.1-8B",
+  "config": {
+    "lr": 5e-05,
+    "batch": 2,
+    "accum": 4,
+    "checkpointing": 1,
+    "epochs": 1,
+    "seed": 0,
+    "replay": 2000,
+    "p_none_pair": 0.25
+  },
+  "data": {
+    "train": {
+      "records": 2547,
+      "over_limit": 1,
+      "over_limit_ids": [
+        "custom/2178"
+      ],
+      "state_tokens": {
+        "median": 93,
+        "max": 612,
+        "limit": 384
+      },
+      "questions_per_record": 7.0
+    },
+    "calibration": {
+      "records": 449,
+      "over_limit": 0,
+      "over_limit_ids": [],
+      "state_tokens": {
+        "median": 99,
+        "max": 346,
+        "limit": 384
+      },
+      "questions_per_record": 7.0
+    },
+    "development": {
+      "records": 1000,
+      "over_limit": 0,
+      "over_limit_ids": [],
+      "state_tokens": {
+        "median": 91,
+        "max": 341,
+        "limit": 384
+      },
+      "questions_per_record": 7.0
+    }
+  },
+  "kev_ref": "15ba532ce66cc23ff352d4c64739ec45782ba632",
+  "gpu": "NVIDIA L40S"
+}

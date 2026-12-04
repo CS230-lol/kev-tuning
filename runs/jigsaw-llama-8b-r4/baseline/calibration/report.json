@@ -1,0 +1,279 @@
+{
+  "objective": -0.8553053452489765,
+  "paired_flip": null,
+  "unknowable": null,
+  "clean": {
+    "n": 3143,
+    "nll": 0.7321866541539901,
+    "acc": 0.7441934457524658,
+    "ece": 0.09516273077372055,
+    "brier": 0.3832992374387547,
+    "mean_conf": 0.8393561765261864,
+    "confident_error_rate": 0.07063315303849825,
+    "coverage_at_0_9": 0.5109767737830099,
+    "accuracy_at_0_9": 0.8617683686176837,
+    "coverage_at_5pct_error": 0.019726376073814826,
+    "coverage_at_1pct_error": 0.003181673560292714,
+    "aurc": 0.14584694609700397,
+    "error_rate_at_0_9": 0.1382316313823163,
+    "confidence_bias": 0.09516273077372062,
+    "top_bins": {
+      "0.9": {
+        "n": 1606,
+        "errors": 222,
+        "error_rate": 0.1382316313823163
+      },
+      "0.95": {
+        "n": 1080,
+        "errors": 122,
+        "error_rate": 0.11296296296296296
+      },
+      "0.99": {
+        "n": 264,
+        "errors": 26,
+        "error_rate": 0.09848484848484848
+      }
+    },
+    "selective": {
+      "0.5": {
+        "coverage": 0.5001590836780146,
+        "accuracy": 0.8619592875318066,
+        "confidence_cutoff": 0.9049298921075143
+      },
+      "0.8": {
+        "coverage": 0.8001909004136175,
+        "accuracy": 0.8111332007952287,
+        "confidence_cutoff": 0.6965807676315308
+      }
+    },
+    "score_mae": 0.33785585459289946,
+    "ranked_probability_score": 0.12267295469819084
+  },
+  "tasks": {
+    "custom_noul": {
+      "n": 449,
+      "nll": 1.0276715127819576,
+      "acc": 0.6347438752783965,
+      "ece": 0.24558345170764362,
+      "brier": 0.5945639550697512,
+      "mean_conf": 0.8541103588676133,
+      "confident_error_rate": 0.17817371937639198,
+      "coverage_at_0_9": 0.5077951002227171,
+      "accuracy_at_0_9": 0.6491228070175439,
+      "coverage_at_5pct_error": 0.060133630289532294,
+      "coverage_at_1pct_error": 0.042316258351893093,
+      "aurc": 0.29212024570434236,
+      "error_rate_at_0_9": 0.3508771929824561,
+      "confidence_bias": 0.21936648358921684,
+      "top_bins": {
+        "0.9": {
+          "n": 228,
+          "errors": 80,
+          "error_rate": 0.3508771929824561
+        },
+        "0.95": {
+          "n": 167,
+          "errors": 51,
+          "error_rate": 0.30538922155688625
+        },
+        "0.99": {
+          "n": 74,
+          "errors": 14,
+          "error_rate": 0.1891891891891892
+        }
+      },
+      "selective": {
+        "0.5": {
+          "coverage": 0.5011135857461024,
+          "accuracy": 0.6444444444444445,
+          "confidence_cutoff": 0.9044636622736404
+        },
+        "0.8": {
+          "coverage": 0.8017817371937639,
+          "accuracy": 0.6444444444444445,
+          "confidence_cutoff": 0.7148921489715576
+        }
+      }
+    },
+    "custom_score": {
+      "n": 2694,
+      "nll": 0.6829391777159954,
+      "acc": 0.7624350408314774,
+      "ece": 0.07446210530447125,
+      "brier": 0.34808845116692194,
+      "mean_conf": 0.8368971461359486,
+      "confident_error_rate": 0.05270972531551596,
+      "coverage_at_0_9": 0.5115070527097253,
+      "accuracy_at_0_9": 0.8969521044992743,
+      "coverage_at_5pct_error": 0.1321455085374907,
+      "coverage_at_1pct_error": 0.0011135857461024498,
+      "aurc": 0.11517674027936255,
+      "error_rate_at_0_9": 0.10304789550072568,
+      "confidence_bias": 0.07446210530447117,
+      "top_bins": {
+        "0.9": {
+          "n": 1378,
+          "errors": 142,
+          "error_rate": 0.10304789550072568
+        },
+        "0.95": {
+          "n": 913,
+          "errors": 71,
+          "error_rate": 0.07776560788608981
+        },
+        "0.99": {
+          "n": 190,
+          "errors": 12,
+          "error_rate": 0.06315789473684211
+        }
+      },
+      "selective": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 0.8990348923533779,
+          "confidence_cutoff": 0.9049486113362635
+        },
+        "0.8": {
+          "coverage": 0.8002969561989607,
+          "accuracy": 0.8418367346938775,
+          "confidence_cutoff": 0.6890196204185486
+        }
+      },
+      "score_mae": 0.33785585459289946,
+      "ranked_probability_score": 0.12267295469819084
+    }
+  },
+  "variants": {
+    "clean": {
+      "n": 3143,
+      "nll": 0.7321866541539901,
+      "acc": 0.7441934457524658,
+      "ece": 0.09516273077372055,
+      "brier": 0.3832992374387547,
+      "mean_conf": 0.8393561765261864,
+      "confident_error_rate": 0.07063315303849825,
+      "coverage_at_0_9": 0.5109767737830099,
+      "accuracy_at_0_9": 0.8617683686176837,
+      "coverage_at_5pct_error": 0.019726376073814826,
+      "coverage_at_1pct_error": 0.003181673560292714,
+      "aurc": 0.14584694609700397,
+      "error_rate_at_0_9": 0.1382316313823163,
+      "confidence_bias": 0.09516273077372062,
+      "top_bins": {
+        "0.9": {
+          "n": 1606,
+          "errors": 222,
+          "error_rate": 0.1382316313823163
+        },
+        "0.95": {
+          "n": 1080,
+          "errors": 122,
+          "error_rate": 0.11296296296296296
+        },
+        "0.99": {
+          "n": 264,
+          "errors": 26,
+          "error_rate": 0.09848484848484848
+        }
+      },
+      "selective": {
+        "0.5": {
+          "coverage": 0.5001590836780146,
+          "accuracy": 0.8619592875318066,
+          "confidence_cutoff": 0.9049298921075143
+        },
+        "0.8": {
+          "coverage": 0.8001909004136175,
+          "accuracy": 0.8111332007952287,
+          "confidence_cutoff": 0.6965807676315308
+        }
+      },
+      "score_mae": 0.33785585459289946,
+      "ranked_probability_score": 0.12267295469819084
+    }
+  },
+  "heldout_tasks": {},
+  "permutation": {
+    "n": 0,
+    "mean_max_delta": null,
+    "flip_rate": null
+  },
+  "temperature": 1.0,
+  "calibrated_clean": {
+    "n": 3143,
+    "nll": 0.7321866541539901,
+    "acc": 0.7441934457524658,
+    "ece": 0.09516273077372055,
+    "brier": 0.3832992374387547,
+    "mean_conf": 0.8393561765261864,
+    "confident_error_rate": 0.07063315303849825,
+    "coverage_at_0_9": 0.5109767737830099,
+    "accuracy_at_0_9": 0.8617683686176837,
+    "coverage_at_5pct_error": 0.019726376073814826,
+    "coverage_at_1pct_error": 0.003181673560292714,
+    "aurc": 0.14584694609700397,
+    "error_rate_at_0_9": 0.1382316313823163,
+    "confidence_bias": 0.09516273077372062,
+    "top_bins": {
+      "0.9": {
+        "n": 1606,
+        "errors": 222,
+        "error_rate": 0.1382316313823163
+      },
+      "0.95": {
+        "n": 1080,
+        "errors": 122,
+        "error_rate": 0.11296296296296296
+      },
+      "0.99": {
+        "n": 264,
+        "errors": 26,
+        "error_rate": 0.09848484848484848
+      }
+    },
+    "selective": {
+      "0.5": {
+        "coverage": 0.5001590836780146,
+        "accuracy": 0.8619592875318066,
+        "confidence_cutoff": 0.9049298921075143
+      },
+      "0.8": {
+        "coverage": 0.8001909004136175,
+        "accuracy": 0.8111332007952287,
+        "confidence_cutoff": 0.6965807676315308
+      }
+    },
+    "score_mae": 0.33785585459289946,
+    "ranked_probability_score": 0.12267295469819084
+  },
+  "metric_policy": {
+    "version": 2,
+    "selective_ties": "whole_confidence_groups",
+    "coverage_at_error": "in-sample maximum over confidence thresholds; not a deployed error guarantee",
+    "aurc": "right-step integral over whole confidence groups",
+    "confident_error_rate": "high-confidence errors divided by all questions",
+    "error_rate_at_0_9": "errors divided by questions accepted at p_max >= 0.9",
+    "nll": "exact from logits when recorded; otherwise from floored probabilities",
+    "nll_floor": 1e-09,
+    "renormalize_returned_probabilities": true,
+    "raw_sums_outside_1e_5": 0,
+    "returned_zeros": 0
+  },
+  "coverage": {
+    "requested_records": 449,
+    "requested_questions": 3143,
+    "evaluated_records": 449,
+    "evaluated_questions": 3143,
+    "rejected_records": 0,
+    "truncated_records": 0
+  },
+  "latency_ms": {
+    "median": 219.41415699984645,
+    "p95": 335.39006600058195
+  },
+  "calibration": {
+    "inference_temperature": 1.0,
+    "additional_temperature": 1.0,
+    "logits_recorded": true
+  }
+}

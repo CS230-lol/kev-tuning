@@ -21,6 +21,9 @@ import kev_modal as km
 
 # ponytail: Modal volume calls become no-ops; nothing else in the helpers touches Modal at run time
 km.runs = km.hf_cache = types.SimpleNamespace(reload=lambda: None, commit=lambda: None)
+# record the kev actually installed in /kev (setup_ec2.sh can check out the Llama port instead of kev_modal's KEV_REF)
+_head = subprocess.run(["git", "-C", km.KEV_ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+km.KEV_REF = _head or km.KEV_REF
 RUNS = Path("runs")
 
 
@@ -94,11 +97,16 @@ def publish(a):
                           n_cal=r["data"]["calibration"]["records"], n_dev=dev["n_questions"], acc=dev["calibrated"]["acc"], brier=dev["calibrated"]["brier"],
                           ece=dev["calibrated"]["ece"], cov=dev["calibrated"]["coverage_at_5pct_error"], b_acc=b["acc"], b_brier=b["brier"],
                           b_ece=b["ece"], b_cov=b["coverage_at_5pct_error"], kev_ref=km.KEV_REF[:12])
+    if r["base"].startswith("meta-llama/"):
+        card = card.replace("Serve it with the Kev repo", "Serve it with the Kev Llama port\n([wowctchen/kev@llama-port](https://github.com/wowctchen/kev/tree/llama-port); upstream Kev has no Llama delimiters)")
+        card += (f"\nBuilt with Llama. The adapter derives from `{r['base']}` and is subject to the Llama 3.1 Community License\n"
+                 "(https://www.llama.com/llama3_1/license/); you need access to the gated base weights to load it.\n")
     (out / "model-card.md").write_text(card, encoding="utf-8")
     msg = f"Upload {a.name} (delta from {r['init_from']}; development acc {dev['calibrated']['acc']:.3f}, T {r['temperature']:.2f})"
-    # public on purpose (no --private): user asked for a public repo
+    # public by default (the Kev fine-tunes); --private for fine-tunes of private checkpoints (Llama-Kev)
     subprocess.run([sys.executable, "-m", "kev.publish", "--run", str((out / "checkpoint").resolve()), "--repo", a.repo,
-                    "--card", str((out / "model-card.md").resolve()), "--message", msg], check=True, cwd=km.KEV_ROOT)
+                    "--card", str((out / "model-card.md").resolve()), "--message", msg] + (["--private"] if a.private else []),
+                   check=True, cwd=km.KEV_ROOT)
     print(f"https://huggingface.co/{a.repo}")
 
 
@@ -120,5 +128,6 @@ if __name__ == "__main__":
     p = sub.add_parser("publish")
     p.add_argument("--name", required=True)
     p.add_argument("--repo", required=True, help="<hf-user>/<model-name>")
+    p.add_argument("--private", action="store_true", help="create the repo private (refused if it exists public)")
     a = ap.parse_args()
     {"train": train, "publish": publish}[a.cmd](a)
