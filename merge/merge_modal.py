@@ -254,12 +254,17 @@ def fit(pairs=None):
 # --- orchestration ----------------------------------------------------------------------------------------------------
 
 @app.function(image=image, cpu=1, memory=2048, timeout=24 * 3600, volumes=VOLUMES)
-def orchestrate(skip_controls: bool = False):
+def orchestrate(skip_controls: bool = False, family: str = ""):
+    """family: "" = every model; "qwen" or "llama" = only that family's models (and so only its control pair)."""
     vol.reload()
     log(f"prepare: {prepare.remote()}")
     vol.reload()
     first = ["llama-s0", "qwen4b-s0"]
     controls = [] if skip_controls else ["qwen4b-s1", "llama-s1"]
+    if family:
+        first = [m for m in first if m.startswith(family)]
+        controls = [m for m in controls if m.startswith(family)]
+        log(f"family {family}: models {first + controls}")
     for m, path in zip(first + [TRAIN[c][1] for c in controls], warm.map(first + [TRAIN[c][1] for c in controls])):
         log(f"warm {m}: {path}")
     trains = [train.spawn(m) for m in controls]
@@ -314,8 +319,9 @@ def run_status():
 
 
 @app.local_entrypoint()
-def main(skip_controls: bool = False):
-    print(orchestrate.remote(skip_controls))
+def main(skip_controls: bool = False, family: str = ""):
+    if family not in ("", "qwen", "llama"): raise SystemExit("--family must be qwen or llama")
+    print(orchestrate.remote(skip_controls, family))
 
 
 @app.local_entrypoint()
