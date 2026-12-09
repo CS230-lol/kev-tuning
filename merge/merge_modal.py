@@ -1,7 +1,7 @@
 """Phase 1 on Modal: merge the pointer heads of frozen Llama-Kev and Qwen-Kev Jigsaw fine-tunes.
 
     modal run merge/merge_modal.py::selftest                    # CPU, ~5 min incl. image build: unit tests in the image
-    modal run --detach merge/merge_modal.py                     # everything: data, controls, extraction, fits (~4-6 h)
+    modal run --detach merge/merge_modal.py::main               # everything: data, controls, extraction, fits (~4-6 h)
     modal run merge/merge_modal.py::status                      # progress (which shards / fits exist)
     modal volume get kev-merge results merge/results            # fetch results (summary.md per pair, gate.json)
 
@@ -51,7 +51,7 @@ image = (
     .apt_install("git")
     .run_commands(f"git clone {KEV_REPO} {KEV_ROOT} && git -C {KEV_ROOT} checkout --quiet {KEV_REF}")
     .uv_pip_install(f"kev[serve] @ file://{KEV_ROOT}", "huggingface_hub>=0.34", "pytest")
-    .uv_pip_install("flash-linear-attention==0.5.2", "triton>=3.7.1")   # Qwen3.5 Gated DeltaNet kernels, as ec2/kev_modal.py
+    .uv_pip_install("flash-linear-attention==0.5.2", "triton==3.7.1")   # Qwen3.5 Gated DeltaNet kernels; pinned as ec2/setup_ec2.sh (3.9 breaks fla 0.5.2 -> silent slow fallback)
     .env({"HF_HOME": HF, "HF_HUB_DISABLE_PROGRESS_BARS": "1", "TOKENIZERS_PARALLELISM": "false", "PYTHONUNBUFFERED": "1",
           "TRITON_CACHE_DIR": f"{HF}/triton-cache", "PYTHONPATH": "/code"})
     .add_local_file(HERE / "extract.py", "/code/extract.py")
@@ -133,6 +133,8 @@ def train(model):
     out = Path(ROOT) / "train" / name
     if (out / "checkpoint" / "head.pt").exists() and (out / "DONE").exists():
         log(f"{name}: done already"); return str(out)
+    import shutil
+    shutil.rmtree(out / "checkpoint", ignore_errors=True)   # an earlier failed/preempted attempt: kev.train refuses an existing --out
     init = Checkpoint(init_from)
     meta, args = init.meta, init.meta.extra["args"]
     cfg = {"lr": min(args["lr"], MAX_DELTA_LR), "batch": args["batch"], "accum": args["accum"], "checkpointing": args["checkpointing"],
@@ -236,9 +238,13 @@ def fit(pairs=None):
         members = PAIRS[name]
         if not all(m in heads for m in members):
             log(f"{name}: features missing for {members}; skipped"); continue
-        results[name] = F.run_pair(name, members, load, heads, Path(ROOT) / "data" / "conda", Path(ROOT) / "results", log)
+        try:
+            results[name] = F.run_pair(name, members, load, heads, Path(ROOT) / "data" / "conda", Path(ROOT) / "results", log)
+        except FileNotFoundError as e:
+            log(f"{name}: incomplete features ({e}); skipped"); continue
         vol.commit()
     g = F.gate(results)
+    g["pairs_fitted"] = sorted(results)
     (Path(ROOT) / "results" / "gate.json").write_text(json.dumps(g, indent=1))
     vol.commit()
     log(f"gate: {json.dumps(g['main_pair_combiners_with_separated_gain'])}")
@@ -260,10 +266,13 @@ def orchestrate(skip_controls: bool = False):
     jobs = jobs_for(first)
     log(f"extracting {len(jobs)} shards for {first}")
     calls = [extract_shard.spawn(*j) for j in jobs]
-    for t in trains: log(f"trained: {t.get()}")
+    ok_controls = []
+    for m, t in zip(controls, trains):
+        try: log(f"trained: {t.get()}"); ok_controls.append(m)
+        except Exception as e: log(f"FAILED train {m}: {e!r}; its control pair is skipped (rerun to retry)")
     vol.reload()
-    jobs2 = jobs_for(controls)
-    log(f"extracting {len(jobs2)} shards for {controls}")
+    jobs2 = jobs_for(ok_controls)
+    log(f"extracting {len(jobs2)} shards for {ok_controls}")
     calls += [extract_shard.spawn(*j) for j in jobs2]
     failures = []
     for c, j in zip(calls, jobs + jobs2):

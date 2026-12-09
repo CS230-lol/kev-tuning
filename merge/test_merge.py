@@ -54,9 +54,10 @@ def test_recording_head_and_feature_logits_match_pointer_head():
 
 # --- synthetic pair ---------------------------------------------------------------------------------------------------
 
-def make_head(d, dp, g):
-    return {"Wq": torch.randn(dp, d, generator=g) / d ** .5, "bq": torch.zeros(dp), "Wk": torch.randn(dp, d, generator=g) / d ** .5,
-            "bk": torch.zeros(dp), "scale": 1 / dp ** .5, "temperature_checkpoint": 1.0}
+def make_head(d, dp, g, P):
+    """A head aligned with the latent: W @ P = R, so its logit is lat_o^T (R^T R) lat_d (PSD), informative about the label."""
+    W = torch.randn(dp, P.shape[1], generator=g) @ torch.linalg.pinv(P)
+    return {"Wq": W, "bq": torch.zeros(dp), "Wk": W.clone(), "bk": torch.zeros(dp), "scale": 1 / dp ** .5, "temperature_checkpoint": 1.0}
 
 
 def synthetic(n_records=120, seed=0, da=16, db=12, dp=8, prefix="custom"):
@@ -64,7 +65,7 @@ def synthetic(n_records=120, seed=0, da=16, db=12, dp=8, prefix="custom"):
     (seed 1234) so every split shares them; `seed` draws the examples."""
     gp = torch.Generator().manual_seed(1234)
     Pa, Pb = torch.randn(da, 6, generator=gp), torch.randn(db, 6, generator=gp)
-    ha, hb = make_head(da, dp, gp), make_head(db, dp, gp)
+    ha, hb = make_head(da, dp, gp, Pa), make_head(db, dp, gp, Pb)
     g = torch.Generator().manual_seed(seed)
     rng = random.Random(seed)
     rows, Da, Oa, Db, Ob, K = [], [], [], [], [], []
@@ -115,7 +116,8 @@ def test_align_reorders_and_checks_labels():
 
 def test_fit_1b_pooled_weights_move_toward_better_model():
     a, b, _, _ = synthetic(60)
-    noisy = a.z + 3 * torch.randn_like(a.z)       # model A made much worse
+    g = torch.Generator().manual_seed(0)
+    noisy = a.z + 3 * torch.randn(a.z.shape, generator=g, dtype=a.z.dtype)   # model A made much worse
     t = F.fit_1b(noisy, b.z, [r["question"] for r in a.rows], a.K, F.labels_of(a), 1.0, 1.0)
     assert t["<pooled>"][1] > t["<pooled>"][0]
 

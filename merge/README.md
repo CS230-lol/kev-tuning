@@ -27,7 +27,7 @@ cluster-bootstrap 95% CIs (`kev.metrics.paired_bootstrap`).
 ```bash
 pip install modal                                   # your Modal profile must be active
 modal run merge/merge_modal.py::selftest            # unit tests inside the image (CPU, a few minutes)
-modal run --detach merge/merge_modal.py             # full run, resumable: rerun to continue
+modal run --detach merge/merge_modal.py::main       # full run, resumable: rerun to continue
 modal run merge/merge_modal.py::status              # which shards and results exist
 modal volume get kev-merge results merge/results    # results/<pair>/summary.md, results.json, gate.json
 ```

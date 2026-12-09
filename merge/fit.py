@@ -35,8 +35,8 @@ import numpy as np
 import torch
 
 LAMBDAS = (0.1, 1.0, 10.0)
-EPOCHS = 150
-LR = 3e-4
+EPOCHS = 200
+LR = 1e-4   # ~2-5x the delta lrs the heads were trained with; E = 0 (keep the trained heads) is always a candidate
 CROSS_RANK = 32
 FOLDS = 5
 SEED = 0
@@ -222,6 +222,9 @@ def train(start, feats, lam, epochs, val=None):
     y = labels_of(feats[0]); K = feats[0].K
     yv = labels_of(val[0]) if val else None
     curve = []
+    if val:   # curve[e] = held-out NLL after e epochs; curve[0] is the start, so "no update" can win the CV
+        with torch.no_grad():
+            curve.append(float(nll(head_logits(params, val), val[0].K, yv)))
     for _ in range(epochs):
         opt.zero_grad()
         loss = nll(head_logits(params, feats, chunked=False), K, y) + lam * penalty(params, start)
@@ -244,8 +247,8 @@ def cv_fit(start, cal, log=print):
             _, c = train(start, [F.subset(tr) for F in cal], lam, EPOCHS, [F.subset(va) for F in cal])
             cs.append(c)
         curves[lam] = np.mean(cs, 0)
-    lam, E = min(((l, int(np.argmin(c)) + 1) for l, c in curves.items()), key=lambda t: curves[t[0]][t[1] - 1])
-    log(f"  cv: lambda {lam}, epochs {E}, held-out NLL {curves[lam][E - 1]:.4f} (start {curves[lam][0]:.4f})")
+    lam, E = min(((l, int(np.argmin(c))) for l, c in curves.items()), key=lambda t: curves[t[0]][t[1]])
+    log(f"  cv: lambda {lam}, epochs {E}, held-out NLL {curves[lam][E]:.4f} (start {curves[lam][0]:.4f})")
     z_oof = torch.zeros(int(cal[0].K.sum()), dtype=torch.float64)
     for f in range(FOLDS):
         tr, va = np.flatnonzero(fold != f), np.flatnonzero(fold == f)
@@ -254,7 +257,7 @@ def cv_fit(start, cal, log=print):
             z_oof[gather_ranges(cal[0].offsets, torch.as_tensor(va))] = head_logits(p, [F.subset(va) for F in cal]).double()
     T = fit_T(rows_with_logits(cal[0].rows, z_oof, cal[0].K))
     final, _ = train(start, cal, lam, E)
-    return final, T, {"lambda": lam, "epochs": E, "cv_nll": float(curves[lam][E - 1]), "cv_nll_start": float(curves[lam][0]),
+    return final, T, {"lambda": lam, "epochs": E, "cv_nll": float(curves[lam][E]), "cv_nll_start": float(curves[lam][0]),
                       "cv_curves": {str(l): [float(x) for x in c] for l, c in curves.items()}, "oof_temperature": T}
 
 
