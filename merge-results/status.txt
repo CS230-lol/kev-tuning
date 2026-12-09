@@ -16,8 +16,8 @@ features qwen4b-s1  jigsaw/calibration   2/2
 features qwen4b-s1  jigsaw/development   3/3
 features qwen4b-s1  jigsaw/train         7/7
 features qwen4b-s1  v7/regression        2/2
-features qwen4b-s1  conda/noctx          7/46
-features qwen4b-s1  conda/ctx            0/46
+features qwen4b-s1  conda/noctx          46/46
+features qwen4b-s1  conda/ctx            46/46
 features llama-s1   jigsaw/calibration   0/2
 features llama-s1   jigsaw/development   0/3
 features llama-s1   jigsaw/train         0/7
