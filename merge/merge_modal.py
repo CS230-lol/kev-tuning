@@ -265,7 +265,7 @@ def orchestrate(skip_controls: bool = False, family: str = ""):
         first = [m for m in first if m.startswith(family)]
         controls = [m for m in controls if m.startswith(family)]
         log(f"family {family}: models {first + controls}")
-    for m, path in zip(first + [TRAIN[c][1] for c in controls], warm.map(first + [TRAIN[c][1] for c in controls])):
+    for m, path in zip(first + [TRAIN[c][1] for c in controls], list(warm.map(first + [TRAIN[c][1] for c in controls]))):
         log(f"warm {m}: {path}")
     trains = [train.spawn(m) for m in controls]
     jobs = jobs_for(first)
