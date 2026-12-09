@@ -1,0 +1,179 @@
+{
+ "per_pair": {
+  "control-qwen": {
+   "1a": {
+    "jigsaw/development": {
+     "acc_up": false,
+     "nll_down": false,
+     "acc_delta": 0.001571428571428557,
+     "nll_delta": -0.0014345051449057844
+    },
+    "v7/regression": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.004514672686230181,
+     "nll_delta": -0.11378615786456936
+    },
+    "conda/noctx": {
+     "UCA_delta": 0.0031201248049922414,
+     "JSA_delta": 0.0,
+     "bootstrap": false
+    },
+    "conda/ctx": {
+     "UCA_delta": 0.007800312012480437,
+     "JSA_delta": 0.007354579897481617,
+     "bootstrap": false
+    }
+   },
+   "1b": {
+    "jigsaw/development": {
+     "acc_up": false,
+     "nll_down": false,
+     "acc_delta": 0.0010000000000000009,
+     "nll_delta": -0.0010356066860935376
+    },
+    "v7/regression": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.0022573363431150906,
+     "nll_delta": -0.07436856604998188
+    },
+    "conda/noctx": {
+     "UCA_delta": 0.0032315578337419604,
+     "JSA_delta": 0.007131713839982179,
+     "bootstrap": false
+    },
+    "conda/ctx": {
+     "UCA_delta": 0.006685981724983248,
+     "JSA_delta": 0.00646311566748381,
+     "bootstrap": false
+    }
+   },
+   "1c": {
+    "jigsaw/development": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.0011428571428571122,
+     "nll_delta": -0.0025084984969664936
+    },
+    "v7/regression": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.006772009029345383,
+     "nll_delta": -0.039809273783650734
+    },
+    "conda/noctx": {
+     "UCA_delta": 0.004791620236238026,
+     "JSA_delta": -0.0021172275462447154,
+     "bootstrap": false
+    },
+    "conda/ctx": {
+     "UCA_delta": 0.01080900378872296,
+     "JSA_delta": 0.009248941386226839,
+     "bootstrap": false
+    }
+   },
+   "1d": {
+    "jigsaw/development": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.0007142857142856673,
+     "nll_delta": -0.002442504378965371
+    },
+    "v7/regression": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.006772009029345383,
+     "nll_delta": -0.03659125599137647
+    },
+    "conda/noctx": {
+     "UCA_delta": 0.004791620236238026,
+     "JSA_delta": -0.0021172275462447154,
+     "bootstrap": false
+    },
+    "conda/ctx": {
+     "UCA_delta": 0.01080900378872296,
+     "JSA_delta": 0.00913750835747712,
+     "bootstrap": false
+    }
+   },
+   "1c-single:qwen4b-s0": {
+    "jigsaw/development": {
+     "acc_up": false,
+     "nll_down": false,
+     "acc_delta": 0.0007142857142856673,
+     "nll_delta": 0.0008932709903545222
+    },
+    "v7/regression": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.004514672686230181,
+     "nll_delta": -0.1969751936116213
+    },
+    "conda/noctx": {
+     "UCA_delta": 0.005683084466235888,
+     "JSA_delta": 0.011366168932471554,
+     "bootstrap": false
+    },
+    "conda/ctx": {
+     "UCA_delta": 0.014932025852462671,
+     "JSA_delta": 0.018052150657454857,
+     "bootstrap": false
+    }
+   },
+   "1c-single:qwen4b-s1": {
+    "jigsaw/development": {
+     "acc_up": false,
+     "nll_down": false,
+     "acc_delta": 0.0,
+     "nll_delta": 5.844720454839525e-07
+    },
+    "v7/regression": {
+     "acc_up": false,
+     "nll_down": false,
+     "acc_delta": 0.0,
+     "nll_delta": -6.947641200127919e-07
+    },
+    "conda/noctx": {
+     "UCA_delta": 0.0,
+     "JSA_delta": 0.0,
+     "bootstrap": false
+    },
+    "conda/ctx": {
+     "UCA_delta": 0.00011143302874971894,
+     "JSA_delta": 0.0,
+     "bootstrap": false
+    }
+   },
+   "1c-trainfit": {
+    "jigsaw/development": {
+     "acc_up": false,
+     "nll_down": true,
+     "acc_delta": 0.0008571428571427786,
+     "nll_delta": -0.0024763223426803593
+    },
+    "v7/regression": {
+     "acc_up": false,
+     "nll_down": false,
+     "acc_delta": 0.0022573363431150906,
+     "nll_delta": -0.01861703806175774
+    },
+    "conda/noctx": {
+     "UCA_delta": 0.003788722977490555,
+     "JSA_delta": 0.007466012926231336,
+     "bootstrap": false
+    },
+    "conda/ctx": {
+     "UCA_delta": 0.01069757075997324,
+     "JSA_delta": 0.01069757075997324,
+     "bootstrap": false
+    }
+   }
+  }
+ },
+ "main_pair_combiners_with_separated_gain": [],
+ "note": "CONDA deltas are not bootstrapped. Compare each main-pair gain with the same combiner's gain on the same-family pairs (control-qwen, control-llama) and with 1c-single before calling it a merge effect.",
+ "pairs_fitted": [
+  "control-qwen"
+ ]
+}

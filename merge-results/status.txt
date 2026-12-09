@@ -24,3 +24,5 @@ features llama-s1   jigsaw/train         0/7
 features llama-s1   v7/regression        0/2
 features llama-s1   conda/noctx          0/46
 features llama-s1   conda/ctx            0/46
+result control-qwen
+result gate.json

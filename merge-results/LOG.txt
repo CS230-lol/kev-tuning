@@ -3,3 +3,4 @@
 2026-12-09T03:46:59Z attempt 2 failed (meta-llama/Llama-3.1-8B gated, 403)
 2026-12-09T04:51:57Z hourly status (qwen-only run)
 2026-12-09T05:37:09Z hourly status (qwen-only run)
+2026-12-09T05:40:58Z qwen-only run finished: control-qwen + gate.json
