@@ -1,3 +1,4 @@
 2026-12-09T03:29:15Z attempt 1 failed (HF token lacks CS230-lol access); branch set up
 2026-12-09T03:29:43Z status snapshot (0 shards, waiting on HF token)
 2026-12-09T03:46:59Z attempt 2 failed (meta-llama/Llama-3.1-8B gated, 403)
+2026-12-09T04:51:57Z hourly status (qwen-only run)
