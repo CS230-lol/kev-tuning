@@ -5,3 +5,8 @@
    warm OK: CS230-lol/kev-4b-jigsaw-toxicity, jaredpalmer/kev-4b.
    warm 404 (RepositoryNotFoundError): CS230-lol/Llama-Kev-8B-r4-jigsaw-toxicity, CS230-lol/Llama-Kev-8B-r4 —
    HF_TOKEN in the Modal `huggingface` secret cannot read the private CS230-lol repos. Waiting on a new token.
+
+2. 2026-12-09 ~03:46 UTC, app ap-wtt6N7SFkZYTkhezW7Gsk3 — FAILED in warm (no GPU work spawned).
+   New HF_TOKEN reads the private CS230-lol repos (no more 404s); Qwen warms OK again.
+   warm 403 GatedRepoError on base meta-llama/Llama-3.1-8B (rev d04e592): the token's account (sf-afedorov)
+   has not been granted the Llama 3.1 license. Waiting on access approval on huggingface.co.
