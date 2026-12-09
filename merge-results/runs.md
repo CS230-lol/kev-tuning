@@ -10,3 +10,7 @@
    New HF_TOKEN reads the private CS230-lol repos (no more 404s); Qwen warms OK again.
    warm 403 GatedRepoError on base meta-llama/Llama-3.1-8B (rev d04e592): the token's account (sf-afedorov)
    has not been granted the Llama 3.1 license. Waiting on access approval on huggingface.co.
+
+3. 2026-12-09 04:06–05:40 UTC, app ap-134g9nlBXPhXADO0Hafu5U, `--family qwen` at e197870 — COMPLETED.
+   train qwen4b-s1 done 04:45; 212/212 shards extracted, 0 failed; fit wrote control-qwen + gate.json
+   (main and control-llama skipped: no Llama features yet).
